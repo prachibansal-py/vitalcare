@@ -1,0 +1,6 @@
+{
+  "name": "VitalCare",
+  "description": "VitalCare — Your Health, Our Priority. Campus Health Companion with instant bilingual AI health guidance, symptom checker, doctor appointments, mental wellness, health records, and emergency SOS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

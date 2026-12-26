@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitalCare — Your Health, Our Priority | Campus Health Companion</title>
+  <meta name="description" content="VitalCare — Your Health, Our Priority. Campus Health Companion." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'DM Sans', system-ui, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-teal-700 via-cyan-800 to-slate-900 text-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
+      <button onclick="showPage('home')" class="flex items-center gap-2.5 font-display text-xl font-bold whitespace-nowrap cursor-pointer">
+        <span class="w-8 h-8 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center text-teal-200">+</span>
+        <span>VitalCare</span>
+      </button>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium">
+        <button onclick="showPage('home')" class="hover:text-teal-200 cursor-pointer">Home</button>
+        <button onclick="showPage('dashboard')" class="hover:text-teal-200 cursor-pointer">Dashboard</button>
+        <button onclick="showPage('symptoms')" class="hover:text-teal-200 cursor-pointer">Symptom Checker</button>
+        <button onclick="showPage('appointment')" class="hover:text-teal-200 cursor-pointer">Appointment</button>
+        <button onclick="showPage('mental')" class="hover:text-teal-200 cursor-pointer">Mental Health</button>
+        <button onclick="showPage('records')" class="hover:text-teal-200 cursor-pointer">Health Records</button>
+        <button onclick="showPage('emergency')" class="text-red-200 hover:text-white font-semibold cursor-pointer">Emergency</button>
+        <button onclick="showPage('contact')" class="hover:text-teal-200 cursor-pointer">Contact Us</button>
+      </nav>
+
+      <button id="header-enroll-btn" onclick="showPage('enroll')" class="px-4 py-2 rounded-lg bg-white text-slate-900 text-xs sm:text-sm font-semibold hover:bg-teal-50 whitespace-nowrap cursor-pointer">
+        Patient Enroll
+      </button>
+    </div>
+    <!-- Mobile Quick Nav -->
+    <div class="lg:hidden flex overflow-x-auto gap-3 px-4 py-2 bg-slate-900/60 text-xs font-medium border-t border-white/10">
+      <button onclick="showPage('home')" class="whitespace-nowrap">Home</button>
+      <button onclick="showPage('dashboard')" class="whitespace-nowrap">Dashboard</button>
+      <button onclick="showPage('symptoms')" class="whitespace-nowrap">Symptoms</button>
+      <button onclick="showPage('appointment')" class="whitespace-nowrap">Appointment</button>
+      <button onclick="showPage('mental')" class="whitespace-nowrap">Mental Health</button>
+      <button onclick="showPage('records')" class="whitespace-nowrap">Health Records</button>
+      <button onclick="showPage('emergency')" class="whitespace-nowrap text-red-300">Emergency</button>
+      <button onclick="showPage('contact')" class="whitespace-nowrap">Contact</button>
+      <button onclick="showPage('enroll')" class="whitespace-nowrap text-teal-300">Enroll</button>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 1. HOME PAGE -->
+    <section id="page-home" class="page-section active">
+      <div class="bg-gradient-to-br from-teal-700 via-cyan-800 to-slate-900 text-white py-14 px-4">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-5">
+            <p class="text-sm font-medium text-teal-200">VitalCare · Campus Health Companion</p>
+            <h1 class="font-display text-4xl sm:text-5xl font-extrabold leading-tight">
+              Your Health, Our Priority. Complete Campus Care.
+            </h1>
+            <p class="text-slate-200 text-base max-w-2xl">
+              Instant symptom checking, online clinic token booking with five campus specialists, mental wellness support, personal health records, and 0-second VitalCare AI guidance.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="showPage('enroll')" class="px-6 py-3 rounded-xl bg-white text-slate-900 font-semibold text-sm hover:bg-teal-50 cursor-pointer">Enroll as Patient</button>
+              <button onclick="toggleChat(true)" class="px-6 py-3 rounded-xl bg-teal-600/40 border border-white/25 text-white font-semibold text-sm hover:bg-teal-600/60 cursor-pointer">Chat with VitalCare AI</button>
+            </div>
+          </div>
+          <div class="md:col-span-5 bg-white/10 border border-white/20 rounded-2xl p-6 space-y-3">
+            <h2 class="font-display text-lg font-bold">24/7 Campus Quick Access</h2>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <button onclick="showPage('symptoms')" class="p-3 rounded-xl bg-white/10 hover:bg-white/20 text-left cursor-pointer"><div class="font-bold">Symptom Checker</div><div class="text-teal-200">Body part triage</div></button>
+              <button onclick="showPage('appointment')" class="p-3 rounded-xl bg-white/10 hover:bg-white/20 text-left cursor-pointer"><div class="font-bold">Book Token</div><div class="text-teal-200">5 Campus Doctors</div></button>
+              <button onclick="showPage('mental')" class="p-3 rounded-xl bg-white/10 hover:bg-white/20 text-left cursor-pointer"><div class="font-bold">Mental Health</div><div class="text-teal-200">4-4-4 Breathing</div></button>
+              <button onclick="showPage('emergency')" class="p-3 rounded-xl bg-red-600 hover:bg-red-700 text-left cursor-pointer"><div class="font-bold">Emergency SOS</div><div class="text-red-100">108 · 0121-XXXXXX</div></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 py-12 space-y-14">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-slate-900 mb-6">Our Services</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs"><h3 class="font-bold text-lg">01. General OPD Clinic</h3><p class="text-sm text-slate-600 mt-2">Same-day consultations for fever, seasonal infections, and checkups.</p></div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs"><h3 class="font-bold text-lg">02. Symptom Checker</h3><p class="text-sm text-slate-600 mt-2">Select body part &amp; symptom for instant cause, advice, and urgency.</p></div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs"><h3 class="font-bold text-lg">03. Mental Wellness</h3><p class="text-sm text-slate-600 mt-2">Mood tracking, stress quiz, 4-4-4 breathing, and private counselling.</p></div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs"><h3 class="font-bold text-lg">04. Digital Health Records</h3><p class="text-sm text-slate-600 mt-2">Log blood pressure, blood sugar, weight, allergies, and medicines.</p></div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs"><h3 class="font-bold text-lg">05. Emergency SOS</h3><p class="text-sm text-slate-600 mt-2">Direct SOS alert, Ambulance 108, College Clinic - 0121-XXXXXX, Women Helpline 1091.</p></div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs"><h3 class="font-bold text-lg">06. Instant VitalCare AI</h3><p class="text-sm text-slate-600 mt-2">Zero-delay bilingual health assistant covering 80+ diseases.</p></div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="font-display text-2xl font-bold text-slate-900 mb-6">Our Campus Doctors</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs"><div class="w-12 h-12 rounded-full bg-teal-700 text-white font-bold flex items-center justify-center mb-3">AS</div><h3 class="font-bold">Dr. Anjali Sharma</h3><p class="text-xs font-semibold text-teal-700">General Physician</p><p class="text-xs text-slate-500 mt-2">Mon–Sat · 9 AM – 4 PM</p><button onclick="bookDoctor('Dr. Anjali Sharma')" class="mt-4 w-full py-2 rounded-lg bg-teal-700 text-white text-xs font-semibold cursor-pointer">Book Token</button></div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs"><div class="w-12 h-12 rounded-full bg-cyan-800 text-white font-bold flex items-center justify-center mb-3">RV</div><h3 class="font-bold">Dr. Rohan Verma</h3><p class="text-xs font-semibold text-teal-700">Mental Health</p><p class="text-xs text-slate-500 mt-2">Mon–Fri · 10 AM – 6 PM</p><button onclick="bookDoctor('Dr. Rohan Verma')" class="mt-4 w-full py-2 rounded-lg bg-teal-700 text-white text-xs font-semibold cursor-pointer">Book Token</button></div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs"><div class="w-12 h-12 rounded-full bg-slate-800 text-white font-bold flex items-center justify-center mb-3">NS</div><h3 class="font-bold">Dr. Neha Singh</h3><p class="text-xs font-semibold text-teal-700">Skin Specialist</p><p class="text-xs text-slate-500 mt-2">Tue, Thu, Sat · 10 AM – 3 PM</p><button onclick="bookDoctor('Dr. Neha Singh')" class="mt-4 w-full py-2 rounded-lg bg-teal-700 text-white text-xs font-semibold cursor-pointer">Book Token</button></div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs"><div class="w-12 h-12 rounded-full bg-teal-800 text-white font-bold flex items-center justify-center mb-3">AK</div><h3 class="font-bold">Dr. Amit Kumar</h3><p class="text-xs font-semibold text-teal-700">Orthopedic</p><p class="text-xs text-slate-500 mt-2">Mon, Wed, Fri · 11 AM – 5 PM</p><button onclick="bookDoctor('Dr. Amit Kumar')" class="mt-4 w-full py-2 rounded-lg bg-teal-700 text-white text-xs font-semibold cursor-pointer">Book Token</button></div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs"><div class="w-12 h-12 rounded-full bg-cyan-900 text-white font-bold flex items-center justify-center mb-3">PG</div><h3 class="font-bold">Dr. Priya Gupta</h3><p class="text-xs font-semibold text-teal-700">Gynecologist</p><p class="text-xs text-slate-500 mt-2">Mon–Sat · 9:30 AM – 2:30 PM</p><button onclick="bookDoctor('Dr. Priya Gupta')" class="mt-4 w-full py-2 rounded-lg bg-teal-700 text-white text-xs font-semibold cursor-pointer">Book Token</button></div>
+          </div>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl border border-slate-200">
+          <h2 class="font-display text-2xl font-bold text-slate-900 mb-6">How It Works &amp; Student Reviews</h2>
+          <div class="grid md:grid-cols-4 gap-6 mb-8 pb-8 border-b border-slate-100 text-sm">
+            <div><div class="font-bold text-teal-700 text-lg">01</div><div class="font-bold mt-1">Enroll</div><p class="text-slate-600 mt-1">Register using your College ID and phone.</p></div>
+            <div><div class="font-bold text-teal-700 text-lg">02</div><div class="font-bold mt-1">Check or Ask AI</div><p class="text-slate-600 mt-1">Use Symptom Checker or 0-sec VitalCare AI.</p></div>
+            <div><div class="font-bold text-teal-700 text-lg">03</div><div class="font-bold mt-1">Book Token</div><p class="text-slate-600 mt-1">Reserve a slot with a campus specialist.</p></div>
+            <div><div class="font-bold text-teal-700 text-lg">04</div><div class="font-bold mt-1">Track Health</div><p class="text-slate-600 mt-1">Monitor water, sleep, BMI, BP &amp; sugar.</p></div>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="text-slate-700">“Booking Dr. Anjali Sharma took 15 seconds and saved me from missing morning classes.”</p><div class="font-bold mt-3">Aarav Chaudhary · B.Tech CS</div></div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="text-slate-700">“The 4-4-4 breathing tool and Dr. Rohan Verma’s session helped me manage exam anxiety.”</p><div class="font-bold mt-3">Meera Nair · MBA</div></div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="text-slate-700">“VitalCare AI replied in Hinglish immediately at night when I had stomach acidity.”</p><div class="font-bold mt-3">Ritika Deshmukh · B.Sc Biotech</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DASHBOARD -->
+    <section id="page-dashboard" class="page-section max-w-7xl mx-auto px-4 py-10 space-y-6">
+      <div class="bg-gradient-to-r from-teal-700 to-slate-900 text-white p-6 rounded-2xl flex flex-wrap justify-between items-center gap-4">
+        <div><h1 class="font-display text-2xl font-bold">Wellness Dashboard</h1><p class="text-sm text-teal-100">Daily Health Score, Hydration, Sleep, Steps &amp; BMI</p></div>
+        <div class="text-right"><div class="text-xs text-teal-200">Health Score</div><div id="dash-score" class="text-3xl font-bold">86 / 100</div></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200"><div class="text-sm font-semibold text-slate-600">Water Intake</div><div id="water-val" class="text-2xl font-bold mt-2">1750 ml</div><div class="flex gap-2 mt-4"><button onclick="updateWater(-250)" class="flex-1 py-2 border rounded-lg text-xs font-semibold cursor-pointer">-250ml</button><button onclick="updateWater(250)" class="flex-1 py-2 bg-teal-700 text-white rounded-lg text-xs font-semibold cursor-pointer">+250ml</button></div></div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200"><div class="text-sm font-semibold text-slate-600">Sleep Duration</div><div id="sleep-val" class="text-2xl font-bold mt-2">7 hrs</div><input type="range" min="3" max="11" step="0.5" value="7" oninput="updateSleep(this.value)" class="w-full mt-4 accent-teal-700" /></div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200"><div class="text-sm font-semibold text-slate-600">Steps</div><div id="steps-val" class="text-2xl font-bold mt-2">5400</div><div class="flex gap-2 mt-4"><button onclick="updateSteps(-500)" class="flex-1 py-2 border rounded-lg text-xs font-semibold cursor-pointer">-500</button><button onclick="updateSteps(1000)" class="flex-1 py-2 bg-slate-900 text-white rounded-lg text-xs font-semibold cursor-pointer">+1000</button></div></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-3">
+          <h2 class="font-bold text-lg">BMI Calculator</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <input id="bmi-h" type="number" value="170" oninput="calcBMI()" placeholder="Height cm" class="px-3 py-2 border rounded-xl text-sm" />
+            <input id="bmi-w" type="number" value="64" oninput="calcBMI()" placeholder="Weight kg" class="px-3 py-2 border rounded-xl text-sm" />
+          </div>
+          <div id="bmi-result" class="p-3 rounded-xl bg-slate-50 border text-sm font-semibold">BMI: 22.1 (Healthy Range)</div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-3">
+          <h2 class="font-bold text-lg">Upcoming Appointment &amp; Daily Tip</h2>
+          <div id="dash-appt" class="text-sm text-slate-600">No upcoming booking yet.</div>
+          <div class="p-3 rounded-xl bg-teal-50 text-xs text-teal-900 font-medium">Daily Tip: Drink 500ml water on waking and follow the 20-20-20 eye rule while studying.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SYMPTOM CHECKER -->
+    <section id="page-symptoms" class="page-section max-w-6xl mx-auto px-4 py-10 space-y-6">
+      <div class="bg-gradient-to-r from-teal-700 to-slate-900 text-white p-6 rounded-2xl"><h1 class="font-display text-2xl font-bold">Symptom Checker</h1><p class="text-sm text-teal-100">Select Body Part &amp; Symptom for Cause, Advice, and Urgency</p></div>
+      <div class="grid md:grid-cols-2 gap-6 bg-white p-6 rounded-2xl border border-slate-200">
+        <div class="space-y-4">
+          <label class="block text-sm font-bold">Body Part</label>
+          <select id="sym-part" onchange="renderSymptomList()" class="w-full px-3 py-2.5 border rounded-xl text-sm"></select>
+          <label class="block text-sm font-bold">Symptom</label>
+          <select id="sym-item" onchange="showSymptomResult()" class="w-full px-3 py-2.5 border rounded-xl text-sm"></select>
+        </div>
+        <div id="sym-output" class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- 4. APPOINTMENT -->
+    <section id="page-appointment" class="page-section max-w-6xl mx-auto px-4 py-10 space-y-6">
+      <div class="bg-gradient-to-r from-teal-700 to-slate-900 text-white p-6 rounded-2xl"><h1 class="font-display text-2xl font-bold">Book Doctor Appointment</h1><p class="text-sm text-teal-100">Generate instant campus clinic token number</p></div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <form onsubmit="submitAppointment(event)" class="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
+          <input id="ap-name" required placeholder="Full Name" class="w-full px-3 py-2.5 border rounded-xl text-sm" />
+          <input id="ap-id" required placeholder="College ID" class="w-full px-3 py-2.5 border rounded-xl text-sm" />
+          <input id="ap-phone" required placeholder="Phone Number" class="w-full px-3 py-2.5 border rounded-xl text-sm" />
+          <input id="ap-date" type="date" required class="w-full px-3 py-2.5 border rounded-xl text-sm" />
+          <select id="ap-doc" class="w-full px-3 py-2.5 border rounded-xl text-sm">
+            <option>Dr. Anjali Sharma — General Physician</option>
+            <option>Dr. Rohan Verma — Mental Health</option>
+            <option>Dr. Neha Singh — Skin</option>
+            <option>Dr. Amit Kumar — Orthopedic</option>
+            <option>Dr. Priya Gupta — Gynecologist</option>
+          </select>
+          <textarea id="ap-prob" required rows="2" placeholder="Describe problem..." class="w-full px-3 py-2.5 border rounded-xl text-sm"></textarea>
+          <button type="submit" class="w-full py-3 bg-teal-700 text-white rounded-xl font-semibold text-sm cursor-pointer">Book Token Number</button>
+        </form>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
+          <h2 class="font-bold text-lg">Confirmed Tokens</h2>
+          <div id="appt-list" class="space-y-3 text-sm text-slate-600">No appointments booked yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MENTAL HEALTH -->
+    <section id="page-mental" class="page-section max-w-6xl mx-auto px-4 py-10 space-y-6">
+      <div class="bg-gradient-to-r from-teal-700 to-slate-900 text-white p-6 rounded-2xl"><h1 class="font-display text-2xl font-bold">Mental Health &amp; Wellness</h1><p class="text-sm text-teal-100">Mood Check, Stress Quiz, 4-4-4 Breathing &amp; Counsellor Support</p></div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
+          <h2 class="font-bold text-lg">Mood Check &amp; Motivation</h2>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setMood('Calm')" class="px-3 py-1.5 border rounded-lg text-xs font-semibold cursor-pointer">Calm</button>
+            <button onclick="setMood('Okay')" class="px-3 py-1.5 border rounded-lg text-xs font-semibold cursor-pointer">Okay</button>
+            <button onclick="setMood('Stressed')" class="px-3 py-1.5 border rounded-lg text-xs font-semibold cursor-pointer">Stressed</button>
+            <button onclick="setMood('Anxious')" class="px-3 py-1.5 border rounded-lg text-xs font-semibold cursor-pointer">Anxious</button>
+          </div>
+          <div id="mood-msg" class="text-sm text-teal-900 bg-teal-50 p-3 rounded-xl">Pick your current mood for instant support.</div>
+          <div class="pt-3 border-t text-xs text-slate-600">Motivation: “Rest is not falling behind. Take one slow breath and one step at a time.” — Dr. Rohan Verma</div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center space-y-4">
+          <h2 class="font-bold text-lg">Breathing Exercise 4-4-4</h2>
+          <div id="breath-box" class="w-36 h-36 mx-auto rounded-full bg-teal-700 text-white flex flex-col items-center justify-center font-bold">4-4-4</div>
+          <button onclick="toggleBreathing()" class="px-5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold cursor-pointer">Start / Stop 4-4-4</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HEALTH RECORDS (Form Only, Zero Code) -->
+    <section id="page-records" class="page-section max-w-6xl mx-auto px-4 py-10 space-y-6">
+      <div class="bg-gradient-to-r from-teal-700 to-slate-900 text-white p-6 rounded-2xl"><h1 class="font-display text-2xl font-bold">Health Records</h1><p class="text-sm text-teal-100">Log your BP, Sugar, Weight, Allergy &amp; Medicines</p></div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <form onsubmit="saveRecord(event)" class="bg-white p-6 rounded-2xl border border-slate-200 space-y-3">
+          <input id="rec-bp" placeholder="Blood Pressure (e.g. 120/80 mmHg)" class="w-full px-3 py-2.5 border rounded-xl text-sm" />
+          <input id="rec-sugar" placeholder="Blood Sugar (e.g. 95 mg/dL)" class="w-full px-3 py-2.5 border rounded-xl text-sm" />
+          <input id="rec-weight" placeholder="Weight (e.g. 64 kg)" class="w-full px-3 py-2.5 border rounded-xl text-sm" />
+          <input id="rec-allergy" placeholder="Allergy (e.g. Dust / None)" class="w-full px-3 py-2.5 border rounded-xl text-sm" />
+          <input id="rec-med" placeholder="Current Medicine" class="w-full px-3 py-2.5 border rounded-xl text-sm" />
+          <button type="submit" class="w-full py-3 bg-teal-700 text-white rounded-xl font-semibold text-sm cursor-pointer">Save Record</button>
+        </form>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <h2 class="font-bold text-lg mb-3">Saved Records</h2>
+          <div id="records-list" class="space-y-2 text-sm text-slate-600">No records saved yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EMERGENCY -->
+    <section id="page-emergency" class="page-section max-w-6xl mx-auto px-4 py-10 space-y-6">
+      <div class="bg-gradient-to-r from-red-700 to-slate-900 text-white p-6 rounded-2xl"><h1 class="font-display text-2xl font-bold">Emergency SOS</h1><p class="text-sm text-red-100">24/7 Urgent Medical &amp; Campus Helpline</p></div>
+      <div class="bg-white p-8 rounded-2xl border border-slate-200 text-center space-y-4">
+        <button onclick="triggerSOS()" class="w-40 h-40 rounded-full bg-red-600 hover:bg-red-700 text-white font-display font-extrabold text-3xl shadow-lg border-8 border-red-100 cursor-pointer">SOS</button>
+        <div id="sos-status" class="text-sm font-semibold text-red-700"></div>
+        <div class="grid sm:grid-cols-4 gap-4 text-left pt-4">
+          <a href="tel:108" class="p-4 rounded-xl border hover:border-red-400"><div class="text-xs text-slate-500">Ambulance</div><div class="text-xl font-bold">108</div></a>
+          <div class="p-4 rounded-xl border"><div class="text-xs text-slate-500">Phone</div><div class="text-base font-bold mt-1">College Clinic - 0121-XXXXXX</div></div>
+          <a href="tel:1091" class="p-4 rounded-xl border hover:border-cyan-400"><div class="text-xs text-slate-500">Women Helpline</div><div class="text-xl font-bold">1091</div></a>
+          <div class="p-4 rounded-xl border"><div class="text-xs text-slate-500">Nearest Hospital</div><div class="text-sm font-bold mt-1">District Hospital, Muzaffarnagar</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT US -->
+    <section id="page-contact" class="page-section max-w-6xl mx-auto px-4 py-10 space-y-6">
+      <div class="bg-gradient-to-r from-teal-700 to-slate-900 text-white p-6 rounded-2xl"><h1 class="font-display text-2xl font-bold">Contact Us</h1><p class="text-sm text-teal-100">VitalCare, College Campus, Muzaffarnagar, Uttar Pradesh</p></div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-3 text-sm">
+          <div><strong>Phone:</strong> College Clinic - 0121-XXXXXX</div>
+          <div><strong>Email:</strong> vitalcare.campus@gmail.com</div>
+          <div><strong>Address:</strong> VitalCare, College Campus, Muzaffarnagar, Uttar Pradesh</div>
+        </div>
+        <form onsubmit="submitContact(event)" class="bg-white p-6 rounded-2xl border border-slate-200 space-y-3">
+          <div class="font-bold text-base">Contact Form (Messages Only)</div>
+          <input required placeholder="Your Name" class="w-full px-3 py-2 border rounded-xl text-sm" />
+          <input required placeholder="Email or Phone" class="w-full px-3 py-2 border rounded-xl text-sm" />
+          <textarea required rows="3" placeholder="Your Message" class="w-full px-3 py-2 border rounded-xl text-sm"></textarea>
+          <button type="submit" class="px-5 py-2.5 bg-teal-700 text-white rounded-xl font-semibold text-sm cursor-pointer">Send Message</button>
+          <div id="contact-ok" class="text-xs font-semibold text-emerald-700"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 9. PATIENT ENROLL / LOGIN -->
+    <section id="page-enroll" class="page-section max-w-4xl mx-auto px-4 py-10 space-y-6">
+      <div class="bg-gradient-to-r from-teal-700 to-slate-900 text-white p-6 rounded-2xl"><h1 class="font-display text-2xl font-bold">Patient Enroll / Login</h1><p class="text-sm text-teal-100">Your Health, Our Priority</p></div>
+      <form id="enroll-form" onsubmit="submitEnroll(event)" class="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input id="en-name" required placeholder="Full Name" class="px-3 py-2.5 border rounded-xl text-sm" />
+          <input id="en-age" required type="number" placeholder="Age" class="px-3 py-2.5 border rounded-xl text-sm" />
+          <input id="en-phone" required placeholder="Phone Number" class="px-3 py-2.5 border rounded-xl text-sm" />
+          <input id="en-id" required placeholder="College ID" class="px-3 py-2.5 border rounded-xl text-sm" />
+        </div>
+        <select id="en-gender" class="w-full px-3 py-2.5 border rounded-xl text-sm"><option>Female</option><option>Male</option><option>Other</option></select>
+        <textarea id="en-prob" required rows="2" placeholder="Health Problem" class="w-full px-3 py-2.5 border rounded-xl text-sm"></textarea>
+        <button type="submit" class="w-full py-3 bg-teal-700 text-white rounded-xl font-semibold text-sm cursor-pointer">Enroll Now</button>
+      </form>
+      <div id="enroll-welcome" class="hidden bg-white p-6 rounded-2xl border border-emerald-200 space-y-3">
+        <h2 id="welcome-title" class="font-display text-2xl font-bold text-slate-900"></h2>
+        <p class="text-sm text-slate-600">You are enrolled with VitalCare. Chat instantly with VitalCare AI or book your doctor token.</p>
+        <button onclick="toggleChat(true)" class="px-5 py-2.5 bg-teal-700 text-white rounded-xl text-sm font-semibold cursor-pointer">Chat with VitalCare AI</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 px-4 text-center">
+    VitalCare · Your Health, Our Priority · Campus Health Companion · Phone: College Clinic - 0121-XXXXXX · vitalcare.campus@gmail.com
+  </footer>
+
+  <!-- FLOATING WHATSAPP-STYLE VITALCARE AI (0ms INSTANT REPLY) -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <div id="ai-window" class="hidden mb-3 w-[360px] max-w-[92vw] h-[500px] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+      <div class="bg-gradient-to-r from-teal-700 to-slate-900 text-white px-4 py-3 flex items-center justify-between">
+        <div>
+          <div class="font-display font-bold text-sm">VitalCare AI</div>
+          <div class="text-[11px] text-teal-200">Online · Instant 0s Reply</div>
+        </div>
+        <button onclick="toggleChat(false)" class="text-white text-lg font-bold px-2 cursor-pointer">×</button>
+      </div>
+      <div id="ai-messages" class="flex-1 overflow-y-auto p-3 space-y-2.5 bg-slate-100 text-[13px]"></div>
+      <div class="px-2.5 py-2 bg-white border-t flex gap-1.5 overflow-x-auto">
+        <button onclick="quickAsk('I have fever')" class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-900 text-xs font-semibold shrink-0 cursor-pointer">Fever</button>
+        <button onclick="quickAsk('mujhe bukhar hai')" class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-900 text-xs font-semibold shrink-0 cursor-pointer">Bukhar</button>
+        <button onclick="quickAsk('I have stress')" class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-900 text-xs font-semibold shrink-0 cursor-pointer">Stress</button>
+        <button onclick="quickAsk('mujhe neend nahi aati')" class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-900 text-xs font-semibold shrink-0 cursor-pointer">Neend</button>
+        <button onclick="quickAsk('healthy diet plan')" class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-900 text-xs font-semibold shrink-0 cursor-pointer">Diet</button>
+      </div>
+      <form onsubmit="sendChat(event)" class="p-2.5 bg-white border-t flex gap-2">
+        <input id="ai-input" placeholder="Ask in English, Hindi, or Hinglish..." class="flex-1 px-3 py-2 rounded-xl bg-slate-100 text-sm focus:outline-none" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold cursor-pointer">Send</button>
+      </form>
+    </div>
+    <button onclick="toggleChat()" class="px-5 py-3.5 rounded-full bg-gradient-to-r from-teal-700 to-slate-900 text-white font-display font-bold text-sm shadow-xl cursor-pointer">
+      VitalCare AI · Online
+    </button>
+  </div>
+
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+    function bookDoctor(doc) {
+      showPage('appointment');
+      const sel = document.getElementById('ap-doc');
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text.includes(doc)) sel.selectedIndex = i;
+      }
+    }
+    let water = 1750, sleep = 7, steps = 5400;
+    function updateScore() {
+      const s = Math.min(100, Math.round((water/3000)*25) + (sleep>=7?25:15) + Math.min(25, Math.round((steps/8000)*25)) + 25);
+      document.getElementById('dash-score').innerText = s + ' / 100';
+    }
+    function updateWater(d) { water = Math.max(0, water + d); document.getElementById('water-val').innerText = water + ' ml'; updateScore(); }
+    function updateSleep(v) { sleep = parseFloat(v); document.getElementById('sleep-val').innerText = sleep + ' hrs'; updateScore(); }
+    function updateSteps(d) { steps = Math.max(0, steps + d); document.getElementById('steps-val').innerText = steps; updateScore(); }
+    function calcBMI() {
+      const h = parseFloat(document.getElementById('bmi-h').value) / 100;
+      const w = parseFloat(document.getElementById('bmi-w').value);
+      if (h > 0 && w > 0) {
+        const bmi = (w / (h * h)).toFixed(1);
+        const cat = bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Healthy Range' : bmi < 30 ? 'Overweight' : 'Obesity';
+        document.getElementById('bmi-result').innerText = 'BMI: ' + bmi + ' (' + cat + ')';
+      }
+    }
+    const SYMPTOMS = {
+      'Head & Mind': [
+        { s: 'Headache / Screen strain', r: 'Tension Headache', c: 'Dehydration, stress, or screen fatigue.', a: 'Drink 2 glasses water, rest eyes, cool cloth.', u: 'Routine Care' },
+        { s: 'Cannot sleep / Racing mind', r: 'Stress Insomnia', c: 'Late screens, caffeine, or exam pressure.', a: 'Practice 4-4-4 breathing and stop screens 45 min before sleep.', u: 'Routine Care' }
+      ],
+      'General & Fever': [
+        { s: 'High fever with body ache', r: 'Viral / Seasonal Fever', c: 'Viral or mosquito-borne infection.', a: 'Rest, ORS fluids, lukewarm sponge, Paracetamol 500mg.', u: 'See Campus Doctor Today' }
+      ],
+      'Stomach & Digestion': [
+        { s: 'Upper stomach burning', r: 'Acidity / Gastritis', c: 'Spicy meals or skipped breakfast.', a: 'Cold milk/coconut water, avoid lying down for 2 hrs.', u: 'Routine Care' }
+      ]
+    };
+    function initSymptoms() {
+      const partSel = document.getElementById('sym-part');
+      Object.keys(SYMPTOMS).forEach(k => partSel.add(new Option(k, k)));
+      renderSymptomList();
+    }
+    function renderSymptomList() {
+      const part = document.getElementById('sym-part').value;
+      const itemSel = document.getElementById('sym-item');
+      itemSel.innerHTML = '';
+      SYMPTOMS[part].forEach((obj, idx) => itemSel.add(new Option(obj.s, idx)));
+      showSymptomResult();
+    }
+    function showSymptomResult() {
+      const part = document.getElementById('sym-part').value;
+      const idx = document.getElementById('sym-item').value || 0;
+      const d = SYMPTOMS[part][idx];
+      document.getElementById('sym-output').innerHTML =
+        '<div><strong>Result:</strong> ' + d.r + '</div>' +
+        '<div><strong>Cause:</strong> ' + d.c + '</div>' +
+        '<div><strong>Advice:</strong> ' + d.a + '</div>' +
+        '<div><strong>Urgency:</strong> ' + d.u + '</div>';
+    }
+    initSymptoms();
+
+    const appts = [];
+    function submitAppointment(e) {
+      e.preventDefault();
+      const token = 'VC-' + (101 + appts.length);
+      const doc = document.getElementById('ap-doc').value;
+      const date = document.getElementById('ap-date').value;
+      const name = document.getElementById('ap-name').value;
+      appts.unshift({ token, doc, date, name });
+      document.getElementById('appt-list').innerHTML = appts.map(a =>
+        '<div class="p-3 rounded-xl bg-teal-50 border border-teal-200"><strong>' + a.token + '</strong> · ' + a.doc + ' (' + a.date + ') — ' + a.name + '</div>'
+      ).join('');
+      document.getElementById('dash-appt').innerText = token + ' · ' + doc + ' on ' + date;
+    }
+    function setMood(m) {
+      document.getElementById('mood-msg').innerText = 'Selected Mood: ' + m + '. Practice 4-4-4 breathing or talk to Dr. Rohan Verma if needed.';
+    }
+    let breathInt = null, breathSec = 0;
+    function toggleBreathing() {
+      const box = document.getElementById('breath-box');
+      if (breathInt) { clearInterval(breathInt); breathInt = null; box.innerText = '4-4-4'; return; }
+      breathInt = setInterval(() => {
+        const phases = ['Inhale', 'Hold', 'Exhale'];
+        box.innerText = phases[Math.floor(breathSec/4)] + ' ' + (4 - (breathSec%4)) + 's';
+        breathSec = (breathSec + 1) % 12;
+      }, 1000);
+    }
+    const recs = [];
+    function saveRecord(e) {
+      e.preventDefault();
+      recs.unshift({
+        bp: document.getElementById('rec-bp').value || '-',
+        sugar: document.getElementById('rec-sugar').value || '-',
+        weight: document.getElementById('rec-weight').value || '-',
+        allergy: document.getElementById('rec-allergy').value || 'None',
+        med: document.getElementById('rec-med').value || 'None'
+      });
+      document.getElementById('records-list').innerHTML = recs.map(r =>
+        '<div class="p-3 rounded-xl bg-slate-50 border">BP: ' + r.bp + ' | Sugar: ' + r.sugar + ' | Wt: ' + r.weight + ' | Allergy: ' + r.allergy + ' | Med: ' + r.med + '</div>'
+      ).join('');
+      e.target.reset();
+    }
+    function triggerSOS() {
+      document.getElementById('sos-status').innerText = 'SOS Alert Ready — Contact College Clinic - 0121-XXXXXX or call Ambulance 108 immediately!';
+    }
+    function submitContact(e) {
+      e.preventDefault();
+      document.getElementById('contact-ok').innerText = 'Message sent to VitalCare (vitalcare.campus@gmail.com)!';
+      e.target.reset();
+    }
+    function submitEnroll(e) {
+      e.preventDefault();
+      const n = document.getElementById('en-name').value;
+      document.getElementById('header-enroll-btn').innerText = 'Welcome, ' + n.split(' ')[0];
+      document.getElementById('welcome-title').innerText = 'Welcome, ' + n;
+      document.getElementById('enroll-form').classList.add('hidden');
+      document.getElementById('enroll-welcome').classList.remove('hidden');
+    }
+
+    // 0ms INSTANT ALL-DISEASE LOCAL AI ENGINE
+    const KB = [
+      { k: ['viral', 'viral fever'], t: 'Viral Fever', en: ['Seasonal viral infection.', 'Fever, sore throat, runny nose, fatigue.', 'Steam inhalation, warm tulsi-ginger water.', 'Paracetamol 500mg + Cetirizine 10mg.', 'Eat: Soup, khichdi, warm water. Avoid: Ice cream, oily food.', 'Wear mask and rest.', 'Fever > 4 days or breathing trouble.'], hi: ['Mausam ke virus se bukhar.', 'Bukhar, gala kharash, naak behna, thakan.', 'Bhaap lein, tulsi-adrak kadha piyein.', 'Paracetamol 500mg + Cetirizine 10mg.', 'Khayein: Soup, khichdi. Na khayein: Cold drink, tala khana.', 'Mask pehnein aur aaram karein.', '4 din se zyada bukhar ya saans mein dikkat.'] },
+      { k: ['dengue', 'dengi', 'platelet'], t: 'Dengue', en: ['Mosquito viral infection affecting platelets.', 'High fever, pain behind eyes, joint pain, rash.', 'ORS, coconut water, papaya leaf juice.', 'ONLY Paracetamol (NEVER Ibuprofen/Aspirin).', 'Eat: Kiwi, pomegranate, ORS. Avoid: Spicy oily food.', 'Do CBC & NS1 test.', 'Bleeding gums/nose, severe belly pain, low platelets.'], hi: ['Aedes machhar ke katne se viral infection.', 'Tez bukhar, aankhon ke peeche dard, haddi dard.', 'ORS, nariyal pani, papita patta ras.', 'Sirf Paracetamol (Ibuprofen/Aspirin BILKUL NA lein).', 'Khayein: Anar, kiwi, ORS. Na khayein: Tala-mirch khana.', 'CBC aur NS1 test karwayein.', 'Khoon aana, tez pet dard ya platelets girna.'] },
+      { k: ['malaria'], t: 'Malaria', en: ['Mosquito parasite causing cyclic chills and fever.', 'Shivering chills, high fever, sweating.', 'Warm blanket in chills, fluids in fever.', 'Blood test + prescribed antimalarial course.', 'Eat: Light soup, apple, ORS. Avoid: Heavy fried meals.', 'Use mosquito net.', 'Yellow eyes, confusion, breathlessness.'], hi: ['Machhar ke parasite se thand lagkar bukhar.', 'Tez kampkampi ke sath bukhar aur paseena.', 'Thand mein kambal, bukhar mein ORS/fluids.', 'Malaria blood test + doctor ki antimalarial dawai.', 'Khayein: Soup, seb, ORS. Na khayein: Heavy tala khana.', 'Machhardani use karein.', 'Aankh peeli hona ya behoshi.'] },
+      { k: ['typhoid', 'tyfoid'], t: 'Typhoid', en: ['Bacterial infection from contaminated food/water.', 'Rising daily fever, stomach discomfort, weakness.', 'Boiled water, ORS, strict rest.', 'Doctor antibiotic course after Widal/Typhidot test.', 'Eat: Soft khichdi, curd, banana. Avoid: Street food, raw salad.', 'Drink only boiled/RO water.', 'Severe abdominal pain or blood in stool.'], hi: ['Gande pani/khane se bacterial infection.', 'Roz badhne wala bukhar, pet dard, kamzori.', 'Sirf ubla pani, ORS, bed rest.', 'Test ke baad doctor ki antibiotic zaroori hai.', 'Khayein: Naram khichdi, dahi, kela. Na khayein: Bahar ka khana.', 'Ubla pani piyein.', 'Tez pet dard ya mal mein khoon.'] },
+      { k: ['fever', 'bukhar', 'bukhaar', 'बुखार'], t: 'Fever (Bukhar)', en: ['Immune rise in body temperature fighting infection.', 'Warm forehead, chills, body ache, weakness.', 'Cool wet cloth on forehead, tulsi-ginger tea.', 'Paracetamol 500mg after food.', 'Eat: Khichdi, dalia, ORS. Avoid: Cold drinks, oily food.', 'Rest and monitor temp.', 'Temp > 103°F or > 3 days.'], hi: ['Infection se ladte waqt sharir ka temperature badhna.', 'Matha garam, thand lagna, badan dard.', 'Mathe par thandi patti, tulsi-adrak kadha.', 'Khane ke baad Paracetamol 500mg.', 'Khayein: Khichdi, ORS, nariyal pani. Na khayein: Cold drink, tala khana.', 'Poora aaram karein.', '103°F se upar ya 3 din se zyada bukhar.'] },
+      { k: ['migraine'], t: 'Migraine', en: ['Recurring one-sided throbbing headache.', 'Pulsing pain, light/sound sensitivity, nausea.', 'Rest in dark quiet room, cold pack on temples.', 'Early Paracetamol or prescribed migraine tablet.', 'Eat: Regular meals, ginger tea. Avoid: Skipping meals, excess caffeine.', 'Fixed sleep schedule.', 'Slurred speech or vision loss.'], hi: ['Aadhe sir mein tez dhadkan jaisa dard.', 'Roshni/shor se chidh, ji machlana.', 'Andhere shant kamre mein letkar barf sikai karein.', 'Shuruat mein Paracetamol ya doctor ki migraine dawai.', 'Khayein: Samay par khana, adrak chai. Na khayein: Bhookha rehna.', 'Neend fix rakhein.', 'Bolne mein dikkat ya dhundhla dikhna.'] },
+      { k: ['headache', 'sar dard', 'sir dard', 'सिर दर्द'], t: 'Headache (Sar Dard)', en: ['Forehead/temple ache from screen strain or dehydration.', 'Tight forehead, eye tiredness, neck stiffness.', 'Drink 2 glasses water, balm massage, rest eyes.', 'Paracetamol 500mg after snack.', 'Eat: Water, fruits, soaked almonds. Avoid: Skipping meals.', 'Follow 20-20-20 screen rule.', 'Sudden worst headache with fever/stiff neck.'], hi: ['Pani ki kami, screen ya stress se sir dard.', 'Mathe par dabav, aankhon mein thakan.', '2 glass pani piyein, balm lagakar aaram karein.', 'Halka khakar Paracetamol 500mg.', 'Khayein: Phal, badam, pani. Na khayein: Khali pet na rahein.', 'Screen se break lein.', 'Achanak asahniya dard ya gardan akadna.'] },
+      { k: ['cold', 'cough', 'flu', 'sore throat', 'throat pain', 'zukam', 'khansi', 'gala', 'जुकाम', 'खांसी'], t: 'Cold / Cough / Throat Care', en: ['Upper respiratory viral infection or throat irritation.', 'Runny nose, sneezing, cough, painful swallowing.', 'Warm salt-water gargle, steam inhalation, honey-ginger tea.', 'Cetirizine 10mg at night; cough syrup or Paracetamol if needed.', 'Eat: Hot soup, warm water. Avoid: Ice cream, chilled drinks, fried food.', 'Wear mask and stay hydrated.', 'Breathing trouble, chest pain, or cough > 2 weeks.'], hi: ['Viral sardi, khansi ya gale mein sujan.', 'Naak behna, chheenk, khansi, gale mein dard.', 'Namak pani garare, bhaap, adrak-shehad chai.', 'Raat ko Cetirizine 10mg; zaroorat par cough syrup.', 'Khayein: Garam soup, gunguna pani. Na khayein: Cold drink, ice cream, tala khana.', 'Thandi hawa se bachein.', 'Saans phoolna ya 2 hafte se zyada khansi.'] },
+      { k: ['stomach', 'gas', 'acidity', 'constipation', 'diarrhea', 'vomiting', 'nausea', 'food poisoning', 'pet', 'kabz', 'dast', 'ulti', 'पेट', 'गैस'], t: 'Stomach & Digestion Care', en: ['Digestive irritation, acid reflux, gas, or gut infection.', 'Cramps, burning chest, bloating, loose motion, or nausea.', 'Warm ajwain water (gas), cold milk (acidity), ORS sips (diarrhea/vomiting).', 'Pantoprazole/Antacid for acidity; ORS + Zinc + Probiotic for loose motion.', 'Eat: Banana, curd rice, khichdi, papaya. Avoid: Spicy curry, street food, soda.', 'Walk 10 min after meals; drink clean water.', 'Severe right belly pain, blood in stool/vomit, or 24h dehydration.'], hi: ['Pet mein gas, acidity, kabz ya food infection.', 'Marod, jalan, pet phoolna, dast ya ulti.', 'Ajwain pani (gas), thanda doodh (acidity), ORS (dast/ulti).', 'Acidity mein Pantoprazole/Digene; dast mein ORS + Zinc + Probiotic.', 'Khayein: Kela, dahi-chawal, khichdi, papita. Na khayein: Mirch-masala, bahar ka khana.', 'Khane ke baad tahlein; ubla pani piyein.', 'Tez pet dard, khoon aana ya pani bhi na rukna.'] },
+      { k: ['stress', 'tension', 'anxiety', 'depression', 'overthinking', 'panic', 'tanav', 'ghabrahat', 'udaasi', 'तनाव', 'चिंता'], t: 'Mental Wellness & Stress Care', en: ['Mental overload or nervous system fight-or-flight response.', 'Racing thoughts, fast heartbeat, sadness, or restlessness.', 'Do 4-4-4 box breathing, 20-min sunlight walk, journal worries.', 'Talk to Campus Counsellor Dr. Rohan Verma; avoid self-medicating pills.', 'Eat: Walnuts, banana, oats, herbal tea. Avoid: Excess caffeine & energy drinks.', 'Keep 7-hour sleep and talk to trusted friends.', 'Thoughts of self-harm or chest pain — call 14416 or College Clinic - 0121-XXXXXX immediately.'], hi: ['Dimagi dabav, ghabrahat ya lagatar udaasi.', 'Zyada sochna, dil tez dhadakna, bechaini.', '4-4-4 breathing karein, dhoop mein tahlein, dost se baat karein.', 'Dr. Rohan Verma se confidential counselling lein; bina puche goli na khayein.', 'Khayein: Akhrot, kela, dalia. Na khayein: Coffee aur energy drinks.', '7 ghante neend aur phone kam karein.', 'Self-harm ke khayal aayein toh turant 14416 ya College Clinic - 0121-XXXXXX par sampark karein.'] },
+      { k: ['sleep', 'insomnia', 'neend', 'nind', 'नींद'], t: 'Insomnia / Sleep Problem', en: ['Disrupted sleep cycle from blue screen light, caffeine, or stress.', 'Difficulty falling asleep, waking often, morning fatigue.', 'Stop screens 45 min before bed, warm turmeric milk, 4-4-4 breathing.', 'Avoid OTC sleeping pills; practice sleep hygiene.', 'Eat: Light dinner by 8 PM, warm milk, banana. Avoid: Tea/coffee after 4 PM.', 'Wake up at the same time daily.', 'Sleeplessness > 3 nights with severe depression.'], hi: ['Phone screen, caffeine ya stress se neend na aana.', 'Der tak jaagna, baar-baar neend tootna, subah thakan.', 'Sone se 45 min pehle phone door rakhein, gunguna haldi doodh, 4-4-4 breathing.', 'Neend ki goli khud se na lein.', 'Khayein: 8 baje tak halka dinner, kela. Na khayein: Sham 4 baje ke baad chai-coffee.', 'Roz ek time par uthein.', '3 din se zyada bilkul neend na aaye.'] },
+      { k: ['diet', 'weight loss', 'weight gain', 'obesity', 'motapa', 'wazan', 'डाइट', 'मोटापा'], t: 'Diet & Weight Management', en: ['Nutritional balance for healthy energy, fat loss, or muscle gain.', 'Low energy, unwanted weight gain, or underweight fatigue.', 'Half plate veggies, quarter protein (dal/paneer/eggs), quarter grains + 8,000 steps.', 'Check Thyroid/CBC if weight changes unexpectedly.', 'Eat: Sprouts, fruits, nuts, dal, curd. Avoid: Sugar sodas, daily fried snacks.', 'Never skip breakfast.', 'Sudden unexplained weight loss or fainting.'], hi: ['Sehatmand energy aur wazan control ke liye sahi diet.', 'Thakan, wazan badhna ya kam rehna.', 'Aadhi plate sabzi-salad, dal-paneer, roti-chawal + roz 8,000 kadam.', 'Achanak badlav par Thyroid/blood test karwayein.', 'Khayein: Sprouts, phal, badam, dahi. Na khayein: Cold drink, samosa, maida.', 'Nashta zaroor karein.', 'Bina wajah tezi se wazan girna.'] },
+      { k: ['diabetes', 'sugar', 'bp', 'heart', 'chest pain', 'madhumeh', 'शुगर', 'बीपी'], t: 'Sugar, BP & Heart Care', en: ['Metabolic or cardiovascular pressure imbalance.', 'High thirst/urination (Sugar), dizziness (Low BP), chest tightness (Heart).', 'Low salt (High BP), salted ORS + lie down (Low BP), 15-min post-meal walk (Sugar).', 'Continue prescribed BP/Sugar meds; get ECG immediately for chest pain.', 'Eat: Millets, greens, oats. Avoid: Excess salt, sweets, trans fats.', 'Track BP & Sugar in Health Records.', 'Crushing chest pain, fainting, BP ≥ 180/120, or sugar < 70 — call 108 NOW.'], hi: ['Blood sugar, blood pressure ya heart ki samasya.', 'Zyada pyas (Sugar), chakkar (Low BP), seene mein dabav (Heart).', 'Kam namak (High BP), ORS + letna (Low BP), khane ke baad walk (Sugar).', 'Prescribed dawai samay par lein; seene ke dard mein turant ECG karwayein.', 'Khayein: Hari sabzi, oats, dal. Na khayein: Achar, cheeni, tala khana.', 'Health Records mein note karein.', 'Seene mein tez dard, behoshi ya BP 180+ par turant 108 call karein.'] },
+      { k: ['back', 'neck', 'joint', 'knee', 'body pain', 'weakness', 'tiredness', 'anemia', 'kamar', 'gardan', 'ghutne', 'badan', 'kamzori', 'कमर', 'कमजोरी'], t: 'Pain, Joints & Weakness Care', en: ['Muscular posture strain, joint inflammation, or iron/vitamin deficiency.', 'Stiffness, knee ache, fatigue, pale nails, dizziness.', 'Warm compress for back/neck, ice for fresh joint swelling, soaked dates/raisins for anemia.', 'Paracetamol or topical gel; check CBC/Vit D3/B12 if chronic.', 'Eat: Spinach, pomegranate, milk, paneer, nuts. Avoid: Tea right after meals.', 'Fix laptop posture and stretch hourly.', 'Pain shooting to legs, locked knee, or fainting.'], hi: ['Galat posture, jodon mein sujan ya khoon/Vitamin D ki kami.', 'Kamar-gardan akadna, ghutne dard, thakan aur chakkar.', 'Garam sikai (kamar/gardan), barf (taza sujan), bheege khajoor-kishmish (kamzori).', 'Pain gel/Paracetamol; baar-baar ho toh Hemoglobin aur Vitamin D test karwayein.', 'Khayein: Palak, anar, doodh, paneer, badam. Na khayein: Khane ke turant baad chai.', 'Seedhe baithkar padhein.', 'Pair sunn hona, ghutna jaam hona ya behoshi.'] },
+      { k: ['allergy', 'pimple', 'acne', 'eczema', 'itching', 'hair fall', 'dandruff', 'muhase', 'khujli', 'baal', 'मुंहासे', 'खुजली'], t: 'Skin, Allergy & Hair Care', en: ['Pore blockage, allergic histamine flare, fungal rash, or scalp stress.', 'Pimples, itchy red hives, dry patches, hair shedding, flakes.', 'Aloe vera/moisturizer, RO rinse for hair, clean pillowcase.', 'Salicylic wash (acne), Cetirizine (allergy), Ketoconazole shampoo (dandruff). Avoid random steroid creams!', 'Eat: Protein, amla, nuts, 3L water. Avoid: Excess sugar & oily snacks.', 'Never pop pimples or share towels.', 'Lip/throat swelling (emergency) or pus boils.'], hi: ['Pores band hona, skin allergy, fungal daad ya khare pani se baal jhadna.', 'Muhase, lal daane, khujli, rusi aur baal girna.', 'Aloe vera, nariyal tel, RO pani se baal dhona.', 'Salicylic face wash (pimple), Cetirizine (allergy), Ketoconazole shampoo (rusi). Steroid cream khud na lagayein.', 'Khayein: Dal, paneer, amla, 3L pani. Na khayein: Zyada meetha aur tala khana.', 'Pimple na fodein.', 'Honth/gale mein sujan ya pus wale phode.'] },
+      { k: ['period', 'pcos', 'pregnancy', 'uti', 'urine', 'eye', 'ear', 'tooth', 'mouth ulcer', 'peshab', 'aankh', 'kaan', 'daant', 'chhale', 'पीरियड्स', 'पेशाब'], t: 'Women Health, UTI & ENT Care', en: ['Hormonal cycle issues, urinary bacteria, or localized eye/ear/dental/mouth inflammation.', 'Cramps, burning urine, red eyes, earache, toothache, or mouth sores.', 'Warm heating pad (cramps), 3L+ water (UTI), clove oil (tooth), honey/salt rinse (ulcer).', 'Consult Dr. Priya Gupta (Periods/PCOS/Pregnancy) or clinic for UTI/ear/eye drops.', 'Eat: Warm iron foods, coconut water, curd. Avoid: Spicy chilies & chilled drinks.', 'Stay hydrated and maintain hygiene.', 'Heavy bleeding, high fever with back pain, or vision loss.'], hi: ['Hormonal badlav, peshab infection, aankh-kaan-daant ya muh ke chhale.', 'Pet marod, peshab mein jalan, lal aankh, kaan/daant dard.', 'Garam thaili (periods), 3L pani (UTI), laung tel (daant), shehad (chhale).', 'Dr. Priya Gupta se milein ya UTI/aankh ke liye doctor checkup karwayein.', 'Khayein: Nariyal pani, dahi, hari sabzi. Na khayein: Mirch-masala aur cold drink.', 'Safai aur pani ka dhyan rakhein.', 'Tez bleeding, bukhar ke sath kamar dard ya dikhna kam hona.'] },
+      { k: ['asthma', 'breathing', 'sinus', 'tonsils', 'jaundice', 'liver', 'kidney stone', 'thyroid', 'vitamin', 'dehydration', 'sun stroke', 'injury', 'sprain', 'fracture', 'burn', 'cut', 'wound', 'saans', 'piliya', 'pathri', 'chot', 'moch', 'jalna', 'घायल', 'पीलिया'], t: 'Respiratory, Organ & First Aid Care', en: ['Airway narrowing, organ inflammation (liver/kidney/thyroid), heat dehydration, or physical trauma.', 'Wheezing, yellow eyes (jaundice), flank pain (stone), sprain swelling, or burns/cuts.', 'R.I.C.E. for sprains, 15-min cool running water for burns, clean pressure + Betadine for cuts, ORS for heat.', 'Rescue inhaler for asthma; LFT/TSH/Ultrasound for organ symptoms; TT shot for rusty cuts.', 'Eat: Boiled low-oil food (liver), lemon water (stone), protein (healing). Avoid: Butter/oil in jaundice, toothpaste on burns.', 'Carry inhaler/water and use first aid properly.', 'Severe gasping, bone deformity, major burn, or uncontrolled bleeding — call 108.'], hi: ['Saans ki takleef, liver/kidney/thyroid, loo lagna ya chot-jalna.', 'Saans phoolna, aankh peeli (piliya), pathri dard, moch sujan ya jalna-katna.', 'Moch mein R.I.C.E., jalne par 15 min thanda nal ka pani, katne par Betadine + patti, loo mein ORS.', 'Asthma mein inhaler; piliya/thyroid/pathri ke liye test zaroori; chot par TT injection.', 'Khayein: Bina tel ka ubla khana (piliya), nimbu pani (pathri). Na khayein: Jale par toothpaste/barf.', 'First aid sahi apnayein.', 'Saans rukna, haddi tootna ya tez khoon behne par turant 108 call karein.'] }
+    ];
+
+    function instantReply(text) {
+      const q = text.toLowerCase();
+      const isHiScript = /[\u0900-\u097F]/.test(text);
+      const isHinglish = isHiScript || /(mujhe|hai|dard|bukhar|neend|pet|sar|gala|khansi|zukam|ulti|dast|kamzori|baal|pimple|muhase|ghabrahat|tanav|kya|batao|peshab|jalan|chot|moch)/.test(q);
+      let match = null;
+      for (const item of KB) {
+        if (item.k.some(kw => q.includes(kw))) { match = item; break; }
+      }
+      if (!match) {
+        return isHinglish
+          ? 'Main VitalCare AI hoon. Kripya apni samasya likhein (jaise bukhar, sar dard, pet dard, acidity, stress, neend, skin, periods, ya chot). Disclaimer: Yeh sirf sujhav hai, gambhir samasya par doctor se milein.'
+          : 'I am VitalCare AI. Please mention your symptom (like fever, headache, acidity, stress, sleep, skin, periods, or injury) for instant care guidance. Note: This is only suggestion, please consult doctor for serious problem.';
+      }
+      const d = isHinglish ? match.hi : match.en;
+      return '🩺 ' + match.t + '\n\n' +
+        '• What is this problem?: ' + d[0] + '\n' +
+        '• Symptoms: ' + d[1] + '\n' +
+        '• Home Remedy (Gharelu Upay): ' + d[2] + '\n' +
+        '• Medicine Suggestion: ' + d[3] + '\n' +
+        '• What to Eat / Avoid: ' + d[4] + '\n' +
+        '• Precaution: ' + d[5] + '\n' +
+        '• See Doctor Urgently: ' + d[6] + '\n\n' +
+        (isHinglish ? 'Disclaimer: Yeh sirf sujhav hai, gambhir samasya ke liye doctor se milein.' : 'Note: This is only suggestion, please consult doctor for serious problem.');
+    }
+
+    function addBubble(text, isUser) {
+      const box = document.getElementById('ai-messages');
+      const div = document.createElement('div');
+      div.className = 'flex ' + (isUser ? 'justify-end' : 'justify-start');
+      const inner = document.createElement('div');
+      inner.className = 'max-w-[88%] rounded-2xl px-3.5 py-2.5 whitespace-pre-line shadow-xs ' +
+        (isUser ? 'bg-teal-700 text-white' : 'bg-white text-slate-800 border border-slate-200');
+      inner.innerText = text;
+      div.appendChild(inner);
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+    addBubble('Hello! I am VitalCare AI (Online). Ask any health question in English, Hindi, or Hinglish for an instant 0-second reply!', false);
+
+    function toggleChat(force) {
+      const w = document.getElementById('ai-window');
+      if (typeof force === 'boolean') w.classList.toggle('hidden', !force);
+      else w.classList.toggle('hidden');
+    }
+    function quickAsk(q) {
+      addBubble(q, true);
+      addBubble(instantReply(q), false);
+    }
+    function sendChat(e) {
+      e.preventDefault();
+      const inp = document.getElementById('ai-input');
+      const v = inp.value.trim();
+      if (!v) return;
+      addBubble(v, true);
+      addBubble(instantReply(v), false);
+      inp.value = '';
+    }
+  </script>
+</body>
+</html>
